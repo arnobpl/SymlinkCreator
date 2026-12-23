@@ -75,13 +75,13 @@ try {
     if ($identity.ProcessorArchitecture -ne 'arm64' -or (Get-AppxPackage -Name $identity.Name)) {
         throw 'Expected an ARM64 package that is not already installed.'
     }
-    $packageName = $identity.Name
     $processName = [System.IO.Path]::GetFileNameWithoutExtension($application.Executable)
+    $packageName = $identity.Name
 
     $dependencies = @(foreach ($dependency in $manifest.Package.Dependencies.PackageDependency) {
             $installed = Get-AppxPackage -Name $dependency.Name -PackageTypeFilter Framework | Where-Object {
                 $_.Architecture -in 'Arm64', 'Neutral' -and $_.Publisher -eq $dependency.Publisher -and
-                $_.Version -ge [version] $dependency.MinVersion
+                [version] $_.Version -ge [version] $dependency.MinVersion
             }
             if ($installed) { continue }
 
@@ -129,7 +129,7 @@ try {
     if ($dependencies.Count -gt 0) { $install.DependencyPath = $dependencies }
     Add-AppxPackage @install
     $installedPackage = Get-AppxPackage -Name $packageName
-    if ($installedPackage.Architecture -ne 'Arm64' -or $installedPackage.Version -ne [version] $identity.Version) {
+    if ($installedPackage.Architecture -ne 'Arm64' -or [version] $installedPackage.Version -ne [version] $identity.Version) {
         throw 'The installed package does not match the bundle architecture and version.'
     }
     Write-Information "Installed $($installedPackage.PackageFullName)." -InformationAction Continue
