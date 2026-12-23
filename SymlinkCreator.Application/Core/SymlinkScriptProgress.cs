@@ -2,7 +2,10 @@ namespace SymlinkCreator.Application.Core;
 
 public sealed record SymlinkScriptProgress(
     int? FailedEntryIndex = null,
-    int? SuccessfulEntryCount = null);
+    int? SuccessfulEntryCount = null)
+{
+    public bool IsIncomplete { get; init; }
+}
 
 internal static class SymlinkScriptProgressParser
 {

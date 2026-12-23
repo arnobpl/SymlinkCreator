@@ -139,7 +139,7 @@ public sealed class MainWindowViewModelTests(TestContext testContext)
         canceledViewModel.DestinationPath = "destination";
 
         Assert.IsFalse(await canceledViewModel.TryCreateSymlinksAsync(testContext.CancellationToken));
-        Assert.AreEqual("The elevation request was canceled.", canceledViewModel.ErrorMessage);
+        Assert.AreEqual("The operation was canceled.", canceledViewModel.ErrorMessage);
 
         MainWindowViewModel diagnosticViewModel = CreateViewModel(
             out _,
@@ -155,7 +155,7 @@ public sealed class MainWindowViewModelTests(TestContext testContext)
         Assert.IsFalse(await diagnosticViewModel.TryCreateSymlinksAsync(testContext.CancellationToken));
         string diagnosticErrorMessage = diagnosticViewModel.ErrorMessage
             ?? throw new AssertFailedException("Expected a cancellation diagnostic.");
-        Assert.Contains("The elevation request was canceled.", diagnosticErrorMessage);
+        Assert.Contains("The operation was canceled.", diagnosticErrorMessage);
         Assert.Contains("Links created before the operation stopped: 1 of 2.", diagnosticErrorMessage);
 
         MainWindowViewModel failedViewModel = CreateViewModel(
@@ -176,8 +176,39 @@ public sealed class MainWindowViewModelTests(TestContext testContext)
         Assert.Contains("Symlink creation failed.", errorMessage);
         Assert.Contains("The operation failed while creating 'destination\\source.txt'.", errorMessage);
         Assert.Contains("Links created before the operation stopped: 1 of 2.", errorMessage);
-        Assert.Contains("The symlink script exited with code 7.", errorMessage);
+        Assert.Contains("Error code 7.", errorMessage);
         Assert.Contains("target already exists", errorMessage);
+    }
+
+    [TestMethod]
+    [DataRow(false, "Symlink creation failed.")]
+    [DataRow(true, "The operation was canceled.")]
+    public async Task TryCreateSymlinksReportsUnknownProgressWhenElevatedStandardErrorIsUnavailable(
+        bool wasCancelled,
+        string expectedStatus)
+    {
+        const string diagnostic = "Could not read captured standard error.";
+        MainWindowViewModel viewModel = CreateViewModel(
+            out _,
+            new SymlinkExecutionException(
+                diagnostic,
+                wasCancelled ? -1 : 7,
+                wasCancelled,
+                progress: new SymlinkScriptProgress(SuccessfulEntryCount: 1) { IsIncomplete = true },
+                totalEntryCount: 2));
+        viewModel.AddSourcePaths(SingleSourcePath);
+        viewModel.DestinationPath = "destination";
+
+        Assert.IsFalse(await viewModel.TryCreateSymlinksAsync(testContext.CancellationToken));
+        string? errorMessage = viewModel.ErrorMessage;
+        Assert.IsNotNull(errorMessage);
+        Assert.Contains(expectedStatus, errorMessage);
+        Assert.Contains("Confirmed links created: 1 of 2. The result for the remaining links is unknown.", errorMessage);
+        if (!wasCancelled)
+        {
+            Assert.Contains("Error code 7.", errorMessage);
+            Assert.Contains(diagnostic, errorMessage);
+        }
     }
 
     [TestMethod]
@@ -192,7 +223,7 @@ public sealed class MainWindowViewModelTests(TestContext testContext)
         viewModel.DestinationPath = "destination";
 
         Assert.IsFalse(await viewModel.TryCreateSymlinksAsync(cancellation.Token));
-        Assert.AreEqual("The elevation request was canceled.", viewModel.ErrorMessage);
+        Assert.AreEqual("The operation was canceled.", viewModel.ErrorMessage);
     }
 
     [TestMethod]
@@ -271,11 +302,12 @@ public sealed class MainWindowViewModelTests(TestContext testContext)
             ["GeneratedPathInvalidCharactersError"] = "A generated script path contains invalid characters.",
             ["ExecutionCompleted"] = "Execution completed.",
             ["ExecutionFailed"] = "Symlink creation failed.",
-            ["ExecutionExitCodeFormat"] = "The symlink script exited with code {0}.",
+            ["ExecutionExitCodeFormat"] = "Error code {0}.",
             ["ExecutionFailedAtLinkFormat"] = "The operation failed while creating '{0}'.",
             ["ExecutionPartialSuccessFormat"] = "Links created before the operation stopped: {0} of {1}.",
+            ["ExecutionConfirmedSuccessFormat"] = "Confirmed links created: {0} of {1}. The result for the remaining links is unknown.",
             ["UnexpectedExecutionErrorFormat"] = "Symlink creation could not be started. {0}",
-            ["ElevationCanceled"] = "The elevation request was canceled."
+            ["OperationCanceled"] = "The operation was canceled."
         };
 
         public string GetString(string key)

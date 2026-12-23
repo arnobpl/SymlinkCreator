@@ -6,7 +6,6 @@ using Microsoft.Windows.Storage.Pickers;
 using SymlinkCreator.Application.Core;
 using SymlinkCreator.Application.Platform;
 using SymlinkCreator.Application.Presentation;
-using System.ComponentModel;
 using System.Globalization;
 using System.Security.Principal;
 using Windows.ApplicationModel.DataTransfer;
@@ -47,12 +46,10 @@ public sealed partial class MainWindow : Window, IDisposable
         DestinationPathTextBox.DragOver += DroppedPaths_DragOver;
         BrowseButton.Click += BrowseButton_Click;
         CreateSymlinksButton.Click += CreateSymlinksButton_Click;
-        ViewModel.PropertyChanged += ViewModel_PropertyChanged;
         Closed += MainWindow_Closed;
         AboutButton.Click += AboutButton_Click;
         ApplyLocalizedStrings();
         ApplyToolTips();
-        UpdateCreateSymlinksIndicator();
         MainContent.Loaded += MainContent_Loaded;
     }
 
@@ -349,7 +346,6 @@ public sealed partial class MainWindow : Window, IDisposable
         }
 
         _isClosed = true;
-        ViewModel.PropertyChanged -= ViewModel_PropertyChanged;
         _operationCancellation.Cancel();
         DisposeOperationCancellationIfIdle();
     }
@@ -390,23 +386,6 @@ public sealed partial class MainWindow : Window, IDisposable
         });
 
         await ShowDialogAsync(StringResources.GetString("AboutTitle"), content);
-    }
-
-    private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(MainWindowViewModel.IsCreatingSymlinks))
-        {
-            UpdateCreateSymlinksIndicator();
-        }
-    }
-
-    private void UpdateCreateSymlinksIndicator()
-    {
-        bool isCreating = ViewModel.IsCreatingSymlinks;
-        CreateSymlinksShieldIcon.Visibility = isCreating
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-        CreateSymlinksBusyIndicator.IsActive = isCreating;
     }
 
     private void ApplyToolTips()

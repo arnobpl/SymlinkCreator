@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace SymlinkCreator.Tests;
 
 [TestClass]
@@ -30,6 +32,39 @@ public sealed class ProcessExecutionTests(TestContext testContext)
             processResult.ExitCode,
             processResult.StandardOutput + processResult.StandardError);
         Assert.AreEqual("wrapper-test-error", File.ReadAllText(standardErrorPath).Trim());
+    }
+
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(7)]
+    public async Task ReadExecutionResultKeepsExitCodeWhenStandardErrorIsMissing(int exitCode)
+    {
+        using var temporary = TemporaryDirectory.Create();
+        string missingStandardErrorPath = Path.Combine(temporary.Root, "stderr.txt");
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = Environment.GetEnvironmentVariable("ComSpec") ?? "cmd.exe",
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+        startInfo.ArgumentList.Add("/d");
+        startInfo.ArgumentList.Add("/c");
+        startInfo.ArgumentList.Add("exit");
+        startInfo.ArgumentList.Add("/b");
+        startInfo.ArgumentList.Add(exitCode.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        using Process process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("The test process could not be started.");
+        await process.WaitForExitAsync(testContext.CancellationToken);
+
+        ProcessExecutionResult result = await ElevatedScriptRunner.ReadExecutionResultAsync(
+            process,
+            missingStandardErrorPath);
+
+        Assert.AreEqual(exitCode, result.ExitCode);
+        Assert.IsFalse(result.WasCancelled);
+        Assert.AreEqual(string.Empty, result.StandardError);
+        Assert.IsNotNull(result.StandardErrorReadError);
+        Assert.Contains(missingStandardErrorPath, result.StandardErrorReadError);
     }
 
     [TestMethod]
@@ -70,6 +105,21 @@ public sealed class ProcessExecutionTests(TestContext testContext)
 
         await Task.Delay(TimeSpan.FromSeconds(4), testContext.CancellationToken);
         Assert.IsFalse(File.Exists(markerPath));
+    }
+
+    [TestMethod]
+    public async Task ElevatedRunnerReportsWorkspaceFailureBeforeStartingProcess()
+    {
+        using var temporary = TemporaryDirectory.Create();
+        string blockedWorkspace = temporary.CreateFile("scripts");
+        string scriptPath = temporary.CreateFile("script.cmd", "@exit /b 0");
+        var runner = new ElevatedScriptRunner(new ScriptWorkspace(blockedWorkspace));
+
+        ProcessExecutionResult result = await runner.RunAsync(scriptPath, testContext.CancellationToken);
+
+        Assert.AreNotEqual(0, result.ExitCode);
+        Assert.IsFalse(result.WasCancelled);
+        Assert.Contains(blockedWorkspace, result.StandardError);
     }
 
     [TestMethod]

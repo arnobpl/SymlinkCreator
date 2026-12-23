@@ -12,7 +12,7 @@ PackageUrl: https://github.com/arnobpl/SymlinkCreator
 License: MIT
 LicenseUrl: https://github.com/arnobpl/SymlinkCreator/blob/main/LICENSE
 Copyright: Copyright © 2019-2026 Arnob Paul
-ShortDescription: A GUI app for creating symbolic links, based on mklink.
+ShortDescription: A Windows GUI for creating file and folder symbolic links.
 Moniker: symlinkcreator
 Tags:
 - symlink

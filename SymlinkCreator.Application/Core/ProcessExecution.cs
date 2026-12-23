@@ -10,6 +10,8 @@ public sealed record ProcessExecutionResult(
     bool WasCancelled = false)
 {
     public const string CancellationMessage = "The elevation request was canceled.";
+
+    public string? StandardErrorReadError { get; init; }
 }
 
 public interface IPrivilegedProcessRunner
@@ -38,12 +40,14 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
         // "runas" requires shell execution, so standard-error cannot be redirected
         // through ProcessStartInfo. The temporary elevated batch wrapper performs
         // that redirection and forwards the generated script's exit code.
-        string wrapperPath = _workspace.CreateTemporaryPath("_wrapper.cmd");
-        string standardErrorPath = _workspace.CreateTemporaryPath("_stderr.txt");
+        string? wrapperPath = null;
+        string? standardErrorPath = null;
         Process? process = null;
 
         try
         {
+            wrapperPath = _workspace.CreateTemporaryPath("_wrapper.cmd");
+            standardErrorPath = _workspace.CreateTemporaryPath("_stderr.txt");
             // The wrapper selects code page 65001 explicitly; omit a UTF-8 BOM so cmd.exe
             // sees the first batch command exactly as emitted.
             await File.WriteAllTextAsync(
@@ -57,6 +61,7 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
                 cancellationToken);
 
+            cancellationToken.ThrowIfCancellationRequested();
             process = Process.Start(new ProcessStartInfo
             {
                 FileName = wrapperPath,
@@ -74,10 +79,7 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
             // before the per-run wrapper files are removed in finally.
             await process.WaitForExitAsync(cancellationToken);
 
-            return await ReadExecutionResultAsync(
-                process,
-                standardErrorPath,
-                cancellationToken);
+            return await ReadExecutionResultAsync(process, standardErrorPath);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -87,10 +89,7 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
             }
 
             ProcessTerminationResult termination = await StopProcessAsync(process);
-            ProcessExecutionResult actualResult = await ReadExecutionResultAsync(
-                process,
-                standardErrorPath,
-                CancellationToken.None);
+            ProcessExecutionResult actualResult = await ReadExecutionResultAsync(process, standardErrorPath!);
             return termination == ProcessTerminationResult.Killed
                 ? actualResult with { ExitCode = -1, WasCancelled = true }
                 : actualResult;
@@ -99,11 +98,24 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
         {
             return CreateCancelledResult();
         }
+        catch (Exception ex) when (process is null && ex is Win32Exception or IOException or UnauthorizedAccessException)
+        {
+            // Setup or launch failed before the elevated batch could create any links.
+            int errorCode = ex is Win32Exception win32Exception ? win32Exception.NativeErrorCode : ex.HResult;
+            return new ProcessExecutionResult(errorCode, ex.Message);
+        }
         finally
         {
             process?.Dispose();
-            ScriptWorkspace.TryDeleteTemporaryFile(wrapperPath);
-            ScriptWorkspace.TryDeleteTemporaryFile(standardErrorPath);
+            if (wrapperPath is not null)
+            {
+                ScriptWorkspace.TryDeleteTemporaryFile(wrapperPath);
+            }
+
+            if (standardErrorPath is not null)
+            {
+                ScriptWorkspace.TryDeleteTemporaryFile(standardErrorPath);
+            }
         }
     }
 
@@ -122,13 +134,21 @@ public sealed class ElevatedScriptRunner(ScriptWorkspace workspace) : IPrivilege
         StopFailed
     }
 
-    private static async Task<ProcessExecutionResult> ReadExecutionResultAsync(
-        Process process,
-        string standardErrorPath,
-        CancellationToken cancellationToken = default)
+    internal static async Task<ProcessExecutionResult> ReadExecutionResultAsync(Process process, string standardErrorPath)
     {
-        string standardError = await File.ReadAllTextAsync(standardErrorPath, cancellationToken);
-        return new ProcessExecutionResult(process.ExitCode, standardError);
+        int exitCode = process.ExitCode;
+        try
+        {
+            return new ProcessExecutionResult(exitCode, await File.ReadAllTextAsync(standardErrorPath));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // The batch has already exited. Losing its diagnostics does not change the exit code.
+            return new ProcessExecutionResult(exitCode, string.Empty)
+            {
+                StandardErrorReadError = exception.Message,
+            };
+        }
     }
 
     private static async Task<ProcessTerminationResult> StopProcessAsync(Process process)

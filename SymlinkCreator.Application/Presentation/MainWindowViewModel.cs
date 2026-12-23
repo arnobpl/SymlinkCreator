@@ -156,7 +156,7 @@ public sealed class MainWindowViewModel(
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            ErrorMessage = _resources.GetString("ElevationCanceled");
+            ErrorMessage = _resources.GetString("OperationCanceled");
             return false;
         }
         catch (SymlinkValidationException exception)
@@ -216,7 +216,7 @@ public sealed class MainWindowViewModel(
 
     private string CreateCancellationMessage(SymlinkExecutionException exception)
     {
-        List<string> details = [_resources.GetString("ElevationCanceled")];
+        List<string> details = [_resources.GetString("OperationCanceled")];
         AddExecutionProgress(details, exception);
         return string.Join(Environment.NewLine, details);
     }
@@ -252,9 +252,12 @@ public sealed class MainWindowViewModel(
         if (exception.Progress.SuccessfulEntryCount is int successfulEntryCount &&
             exception.TotalEntryCount is int totalEntryCount)
         {
+            string resourceKey = exception.Progress.IsIncomplete
+                ? "ExecutionConfirmedSuccessFormat"
+                : "ExecutionPartialSuccessFormat";
             details.Add(string.Format(
                 System.Globalization.CultureInfo.CurrentCulture,
-                _resources.GetString("ExecutionPartialSuccessFormat"),
+                _resources.GetString(resourceKey),
                 successfulEntryCount,
                 totalEntryCount));
         }

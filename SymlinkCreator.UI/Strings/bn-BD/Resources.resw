@@ -22,14 +22,14 @@
   <data name="RelativePathCheckBox.Content" xml:space="preserve"><value>সম্ভব হলে আপেক্ষিক পাথ ব্যবহার করুন</value></data>
   <data name="RelativePathCheckBox.ToolTip" xml:space="preserve"><value>উৎস এবং গন্তব্য একই ড্রাইভে থাকলে সিমলিংক টার্গেটের জন্য আপেক্ষিক পাথ ব্যবহার করুন। অন্যথায় উৎসের সম্পূর্ণ পাথ ব্যবহার করুন।</value></data>
   <data name="RetainScriptCheckBox.Content" xml:space="preserve"><value>চালানোর পর স্ক্রিপ্ট ফাইলটি ডেস্কটপে রাখুন</value></data>
-  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>সিমলিংক তৈরি হওয়ার পর তৈরি করা .cmd স্ক্রিপ্টটি ডেস্কটপে রেখে দিন। এতে সিমলিংক তৈরিতে ব্যবহৃত কমান্ডগুলো সংরক্ষিত থাকে এবং সমস্যা সমাধানে সাহায্য করতে পারে।</value></data>
+  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>সিমলিংক তৈরি হওয়ার পর তৈরি করা .cmd স্ক্রিপ্টটি ডেস্কটপে রেখে দিন। এতে সিমলিংক তৈরির সমতুল্য কমান্ডগুলো সংরক্ষিত থাকে এবং সমস্যা সমাধানে সাহায্য করতে পারে।</value></data>
   <data name="HideSuccessCheckBox.Content" xml:space="preserve"><value>সফল হওয়ার পর নিশ্চিতকরণ ডায়ালগ দেখাবেন না</value></data>
   <data name="HideSuccessCheckBox.ToolTip" xml:space="preserve"><value>সিমলিংক সফলভাবে তৈরি হওয়ার পর নিশ্চিতকরণ ডায়ালগ দেখাবেন না। ত্রুটি এবং বাতিল করা অপারেশনের ডায়ালগ এখনও দেখানো হবে।</value></data>
   <data name="CreateSymlinksButtonLabel.Text" xml:space="preserve"><value>সিমলিংক তৈরি করুন</value></data>
   <data name="CreateSymlinksButton.ToolTip" xml:space="preserve"><value>তালিকায় থাকা প্রতিটি উৎসের জন্য সিমলিংক তৈরি করুন। Windows অ্যাডমিনিস্ট্রেটরের অনুমতি চাইতে পারে।</value></data>
   <data name="CreateSymlinksButton.AccessibleName" xml:space="preserve"><value>সিমলিংক তৈরি করুন</value></data>
   <data name="CreateSymlinksButton.HelpText" xml:space="preserve"><value>Windows অ্যাডমিনিস্ট্রেটরের অনুমতি চাইতে পারে।</value></data>
-  <data name="ElevationWarning.Message" xml:space="preserve"><value>অ্যাডমিনিস্ট্রেটর হিসেবে {0} চালালে ড্র্যাগ-এন্ড-ড্রপ কাজ নাও করতে পারে। শুধু সিমলিংক তৈরির জন্য অ্যাডমিনিস্ট্রেটর অনুমতি প্রয়োজন। ড্র্যাগ-এন্ড-ড্রপ চালু করতে অ্যাডমিনিস্ট্রেটরের অধিকার ছাড়া অ্যাপ্লিকেশনটি পুনরায় চালু করুন।</value></data>
+  <data name="ElevationWarning.Message" xml:space="preserve"><value>অ্যাডমিনিস্ট্রেটর হিসেবে {0} চালালে ড্র্যাগ-এন্ড-ড্রপ কাজ নাও করতে পারে। ড্র্যাগ-এন্ড-ড্রপ চালু করতে অ্যাডমিনিস্ট্রেটরের অধিকার ছাড়া অ্যাপ্লিকেশনটি পুনরায় চালু করুন।</value></data>
   <data name="ElevationWarning.Title" xml:space="preserve"><value>সতর্কতা</value></data>
   <data name="AboutButton.Content" xml:space="preserve"><value>পরিচিতি</value></data>
   <data name="AboutButton.ToolTip" xml:space="preserve"><value>অ্যাপ্লিকেশনের সংস্করণ এবং প্রকল্পের ওয়েবসাইট দেখুন।</value></data>
@@ -52,11 +52,12 @@
   <data name="PickerErrorFormat" xml:space="preserve"><value>ফাইল বা ফোল্ডার নির্বাচন উইন্ডো খোলা যায়নি। {0}</value></data>
   <data name="ExecutionCompleted" xml:space="preserve"><value>কাজ সম্পন্ন হয়েছে।</value></data>
   <data name="ExecutionFailed" xml:space="preserve"><value>সিমলিংক তৈরি ব্যর্থ হয়েছে।</value></data>
-  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>সিমলিংক স্ক্রিপ্টটি {0} কোড দিয়ে শেষ হয়েছে।</value></data>
+  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>ত্রুটির কোড {0}।</value></data>
   <data name="ExecutionFailedAtLinkFormat" xml:space="preserve"><value>‘{0}’ তৈরি করার সময় কাজটি ব্যর্থ হয়েছে।</value></data>
   <data name="ExecutionPartialSuccessFormat" xml:space="preserve"><value>কাজ বন্ধ হওয়ার আগে তৈরি লিংক: {0}/{1}।</value></data>
+  <data name="ExecutionConfirmedSuccessFormat" xml:space="preserve"><value>{1}টি লিংকের মধ্যে {0}টি তৈরি হয়েছে বলে নিশ্চিত হওয়া গেছে। বাকি লিংকগুলোর ফলাফল জানা যায়নি।</value></data>
   <data name="UnexpectedExecutionErrorFormat" xml:space="preserve"><value>সিমলিংক তৈরি শুরু করা যায়নি। {0}</value></data>
-  <data name="ElevationCanceled" xml:space="preserve"><value>অ্যাডমিনিস্ট্রেটরের অনুমতির অনুরোধ বাতিল করা হয়েছে।</value></data>
+  <data name="OperationCanceled" xml:space="preserve"><value>অপারেশনটি বাতিল করা হয়েছে।</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Symlink Creator পরিচিতি</value></data>
   <data name="AboutDeveloperFormat" xml:space="preserve"><value>নির্মাতা: {0}</value></data>
   <data name="AboutWebsiteLabel" xml:space="preserve"><value>প্রকল্পের ওয়েবসাইট</value></data>
