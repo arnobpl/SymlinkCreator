@@ -41,3 +41,15 @@ jobs:
         env:
           SYMLINKCREATOR_RUN_ELEVATED_TESTS: 'true'
         run: .\scripts\Release.ps1 -SkipWinGetValidation
+
+      - name: Build Microsoft Store MSIX bundle
+        shell: pwsh
+        run: .\scripts\Build-MSIX.ps1
+
+      - name: Upload unsigned Microsoft Store bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store-msix
+          path: artifacts/msix/*.msixbundle
+          if-no-files-found: error
+          compression-level: 0

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="ArnobPaul.SymlinkCreator"
+            Publisher="CN=D51B3656-1119-4B63-B577-6BEB98559448"
+            Version="__VERSION__"
+            ProcessorArchitecture="__ARCHITECTURE__" />
+  <Properties>
+    <DisplayName>SymlinkCreator</DisplayName>
+    <PublisherDisplayName>Arnob Paul</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <PackageDependency Name="__WINDOWS_APP_RUNTIME_NAME__"
+                       Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                       MinVersion="__WINDOWS_APP_RUNTIME_VERSION__" />
+    <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop"
+                       Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                       MinVersion="14.0.33728.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="bn-BD" />
+    <Resource Language="de" />
+    <Resource Language="es" />
+    <Resource Language="fr" />
+    <Resource Language="ja-JP" />
+    <Resource Language="ko-KR" />
+    <Resource Language="pt-BR" />
+    <Resource Language="zh-CN" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="SymlinkCreator.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="SymlinkCreator"
+                          Description="Create symbolic links to multiple files and folders at once."
+                          BackgroundColor="transparent"
+                          Square44x44Logo="Assets\Square44x44Logo.png"
+                          Square150x150Logo="Assets\Square150x150Logo.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

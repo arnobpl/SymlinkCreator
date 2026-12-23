@@ -73,6 +73,21 @@ public sealed class ProcessExecutionTests(TestContext testContext)
     }
 
     [TestMethod]
+    public async Task ElevatedRunnerReportsWorkspaceFailureBeforeStartingProcess()
+    {
+        using var temporary = TemporaryDirectory.Create();
+        string blockedWorkspace = temporary.CreateFile("scripts");
+        string scriptPath = temporary.CreateFile("script.cmd", "@exit /b 0");
+        var runner = new ElevatedScriptRunner(new ScriptWorkspace(blockedWorkspace));
+
+        ProcessExecutionResult result = await runner.RunAsync(scriptPath, testContext.CancellationToken);
+
+        Assert.AreNotEqual(0, result.ExitCode);
+        Assert.IsFalse(result.WasCancelled);
+        Assert.Contains(blockedWorkspace, result.StandardError);
+    }
+
+    [TestMethod]
     public async Task ElevatedRunnerExecutesScriptAndCleansTemporaryFilesWhenEnabled()
     {
         if (!string.Equals(

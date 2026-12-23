@@ -22,14 +22,14 @@
   <data name="RelativePathCheckBox.Content" xml:space="preserve"><value>可能な場合は相対パスを使用</value></data>
   <data name="RelativePathCheckBox.ToolTip" xml:space="preserve"><value>ソースと作成先が同じドライブにある場合、シンボリック リンクのターゲットに相対パスを使用します。それ以外の場合は、ソースの完全なパスを使用します。</value></data>
   <data name="RetainScriptCheckBox.Content" xml:space="preserve"><value>実行後もスクリプト ファイルをデスクトップに残す</value></data>
-  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>シンボリック リンクの作成後も、生成された .cmd スクリプトをデスクトップに残します。使用したコマンドが記録されるため、トラブルシューティングに役立ちます。</value></data>
+  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>シンボリック リンクの作成後も、生成された .cmd スクリプトをデスクトップに残します。リンクを作成するための同等のコマンドが記録されるため、トラブルシューティングに役立ちます。</value></data>
   <data name="HideSuccessCheckBox.Content" xml:space="preserve"><value>成功時の確認ダイアログを非表示</value></data>
   <data name="HideSuccessCheckBox.ToolTip" xml:space="preserve"><value>シンボリック リンクの作成に成功した後、確認ダイアログを表示しません。エラーやキャンセルされた操作は引き続き表示されます。</value></data>
   <data name="CreateSymlinksButtonLabel.Text" xml:space="preserve"><value>シンボリック リンクを作成</value></data>
   <data name="CreateSymlinksButton.ToolTip" xml:space="preserve"><value>一覧にある各ソースのシンボリック リンクを作成します。Windows によって管理者権限を求められる場合があります。</value></data>
   <data name="CreateSymlinksButton.AccessibleName" xml:space="preserve"><value>シンボリック リンクを作成</value></data>
   <data name="CreateSymlinksButton.HelpText" xml:space="preserve"><value>Windows によって管理者権限を求められる場合があります。</value></data>
-  <data name="ElevationWarning.Message" xml:space="preserve"><value>管理者として {0} を実行すると、ドラッグ アンド ドロップが機能しなくなる可能性があります。管理者権限が必要なのはシンボリック リンクの作成だけです。ドラッグ アンド ドロップを有効にするには、管理者権限なしでアプリを再起動してください。</value></data>
+  <data name="ElevationWarning.Message" xml:space="preserve"><value>管理者として {0} を実行すると、ドラッグ アンド ドロップが機能しなくなる可能性があります。ドラッグ アンド ドロップを有効にするには、管理者権限なしでアプリを再起動してください。</value></data>
   <data name="ElevationWarning.Title" xml:space="preserve"><value>警告</value></data>
   <data name="AboutButton.Content" xml:space="preserve"><value>バージョン情報</value></data>
   <data name="AboutButton.ToolTip" xml:space="preserve"><value>アプリのバージョンとプロジェクト Web サイトを表示します。</value></data>
@@ -52,11 +52,11 @@
   <data name="PickerErrorFormat" xml:space="preserve"><value>ファイルまたはフォルダーの選択画面を開けませんでした。{0}</value></data>
   <data name="ExecutionCompleted" xml:space="preserve"><value>実行が完了しました。</value></data>
   <data name="ExecutionFailed" xml:space="preserve"><value>シンボリック リンクの作成に失敗しました。</value></data>
-  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>シンボリック リンク スクリプトがコード {0} で終了しました。</value></data>
+  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>エラー コード {0}。</value></data>
   <data name="ExecutionFailedAtLinkFormat" xml:space="preserve"><value>「{0}」の作成中に操作に失敗しました。</value></data>
   <data name="ExecutionPartialSuccessFormat" xml:space="preserve"><value>操作停止前に作成されたリンク: {0}/{1}。</value></data>
   <data name="UnexpectedExecutionErrorFormat" xml:space="preserve"><value>シンボリック リンクの作成を開始できませんでした。{0}</value></data>
-  <data name="ElevationCanceled" xml:space="preserve"><value>管理者権限の要求がキャンセルされました。</value></data>
+  <data name="OperationCanceled" xml:space="preserve"><value>操作がキャンセルされました。</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Symlink Creator のバージョン情報</value></data>
   <data name="AboutDeveloperFormat" xml:space="preserve"><value>開発者: {0}</value></data>
   <data name="AboutWebsiteLabel" xml:space="preserve"><value>プロジェクト Web サイト</value></data>

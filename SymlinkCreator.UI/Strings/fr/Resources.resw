@@ -22,14 +22,14 @@
   <data name="RelativePathCheckBox.Content" xml:space="preserve"><value>Utiliser un chemin relatif si possible</value></data>
   <data name="RelativePathCheckBox.ToolTip" xml:space="preserve"><value>Utilisez des chemins relatifs pour les cibles des liens symboliques lorsque la source et la destination se trouvent sur le même lecteur. Sinon, utilisez le chemin complet de la source.</value></data>
   <data name="RetainScriptCheckBox.Content" xml:space="preserve"><value>Conserver le fichier de script sur le Bureau après l’exécution</value></data>
-  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>Conservez le script .cmd généré sur le Bureau après la création des liens symboliques. Il consigne les commandes utilisées et peut aider au dépannage.</value></data>
+  <data name="RetainScriptCheckBox.ToolTip" xml:space="preserve"><value>Conservez le script .cmd généré sur le Bureau après la création des liens symboliques. Il consigne les commandes équivalentes et peut aider au dépannage.</value></data>
   <data name="HideSuccessCheckBox.Content" xml:space="preserve"><value>Masquer la boîte de dialogue de confirmation</value></data>
   <data name="HideSuccessCheckBox.ToolTip" xml:space="preserve"><value>N’affichez pas de boîte de dialogue de confirmation après la création réussie des liens symboliques. Les erreurs et les opérations annulées restent affichées.</value></data>
   <data name="CreateSymlinksButtonLabel.Text" xml:space="preserve"><value>Créer des liens symboliques</value></data>
   <data name="CreateSymlinksButton.ToolTip" xml:space="preserve"><value>Créez des liens symboliques pour chaque source de la liste. Windows peut demander des droits d’administrateur.</value></data>
   <data name="CreateSymlinksButton.AccessibleName" xml:space="preserve"><value>Créer des liens symboliques</value></data>
   <data name="CreateSymlinksButton.HelpText" xml:space="preserve"><value>Windows peut demander des droits d’administrateur.</value></data>
-  <data name="ElevationWarning.Message" xml:space="preserve"><value>L’exécution de {0} en tant qu’administrateur peut empêcher le glisser-déposer de fonctionner. Seule la création de liens symboliques nécessite des droits d’administrateur. Redémarrez l’application sans privilèges d’administrateur pour activer le glisser-déposer.</value></data>
+  <data name="ElevationWarning.Message" xml:space="preserve"><value>L’exécution de {0} en tant qu’administrateur peut empêcher le glisser-déposer de fonctionner. Redémarrez l’application sans privilèges d’administrateur pour activer le glisser-déposer.</value></data>
   <data name="ElevationWarning.Title" xml:space="preserve"><value>Avertissement</value></data>
   <data name="AboutButton.Content" xml:space="preserve"><value>À propos</value></data>
   <data name="AboutButton.ToolTip" xml:space="preserve"><value>Affichez la version de l’application et le site web du projet.</value></data>
@@ -52,11 +52,11 @@
   <data name="PickerErrorFormat" xml:space="preserve"><value>Le sélecteur de fichiers ou de dossiers n’a pas pu être ouvert. {0}</value></data>
   <data name="ExecutionCompleted" xml:space="preserve"><value>Exécution terminée.</value></data>
   <data name="ExecutionFailed" xml:space="preserve"><value>La création des liens symboliques a échoué.</value></data>
-  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>Le script de liens symboliques s’est terminé avec le code {0}.</value></data>
+  <data name="ExecutionExitCodeFormat" xml:space="preserve"><value>Code d’erreur {0}.</value></data>
   <data name="ExecutionFailedAtLinkFormat" xml:space="preserve"><value>L’opération a échoué lors de la création de « {0} ».</value></data>
   <data name="ExecutionPartialSuccessFormat" xml:space="preserve"><value>Liens créés avant l’arrêt de l’opération : {0} sur {1}.</value></data>
   <data name="UnexpectedExecutionErrorFormat" xml:space="preserve"><value>La création des liens symboliques n’a pas pu démarrer. {0}</value></data>
-  <data name="ElevationCanceled" xml:space="preserve"><value>La demande de droits d’administrateur a été annulée.</value></data>
+  <data name="OperationCanceled" xml:space="preserve"><value>L’opération a été annulée.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>À propos de Symlink Creator</value></data>
   <data name="AboutDeveloperFormat" xml:space="preserve"><value>Développé par {0}</value></data>
   <data name="AboutWebsiteLabel" xml:space="preserve"><value>Site web du projet</value></data>

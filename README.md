@@ -91,7 +91,7 @@ Deleting a symbolic link removes the link, not its target. Moving or deleting th
 
 ## How Symlink Creator works
 
-For every source path, Symlink Creator plans a link with the same file or folder name inside the selected destination directory. It validates the paths and name collisions first, generates the corresponding `mklink` commands, and then asks Windows for the permission needed to run them. It creates symbolic links only; it does not move, copy, or delete the source content.
+For every source path, Symlink Creator plans a link with the same file or folder name inside the selected destination directory. It validates the paths and name collisions before creating links with its current permissions. If Windows reports that the required privilege is missing, the app requests administrator permission to create the remaining links using `mklink`. Each source stays in its original location.
 
 ## How to use Symlink Creator
 
@@ -117,11 +117,11 @@ D:\TestingSymlinkCreator\Src\MyFile2.txt
 
 You can append these startup options to a Windows shortcut's target to configure how Symlink Creator behaves when it starts:
 
-- `--no-elevation-warning` prevents the warning about drag-and-drop potentially not working when Symlink Creator is launched as administrator. It does not disable the administrator prompt required to create symlinks.
+- `--no-elevation-warning` hides the drag-and-drop warning when Symlink Creator is launched as administrator.
 - `--language <tag>` selects the app language for that launch. Use one of the locale-folder names under [`SymlinkCreator.UI/Strings`](SymlinkCreator.UI/Strings), such as `zh-CN`, `ja-JP`, `pt-BR`, or `ko-KR`. Windows language settings are unchanged.
 - `--theme <dark|light>` overrides the Windows theme for that launch. The equals form such as `--theme=dark` is also supported. Omitting the option keeps following the Windows theme.
 - `--absolute-paths` makes each symlink point to the source using its complete path, even when a shorter relative path could be used. This keeps the link target independent of the destination folder's location.
-- `--retain-script` keeps the generated `.cmd` file on the Desktop after symlink creation. The file contains the Windows commands used by Symlink Creator and can be reviewed for troubleshooting or advanced use.
+- `--retain-script` keeps a generated `.cmd` file on the Desktop after symlink creation. It contains the equivalent `mklink` commands for the full set of links.
 - `--hide-success-dialog` skips the confirmation dialog after symlink creation succeeds. Error and canceled-operation dialogs are still shown.
 
 For a WinGet installation, first find the command alias path in PowerShell:
@@ -140,17 +140,26 @@ The three checkbox preferences apply only to that launch and can still be change
 
 ## Administrative rights
 
-Windows controls symbolic link creation through the **Create symbolic links** user right. Symlink Creator runs its generated `mklink` script with elevated permissions, so Windows may prompt for administrator permission when creating links. If the app is running as administrator, File Explorer may prevent drag-and-drop. Run it without elevation when you need to drag paths into the app. See the [Windows security policy documentation](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/create-symbolic-links) for details.
+Windows Developer Mode or an assigned **Create symbolic links** user right can allow creation without a UAC prompt. If the app is running as administrator, File Explorer may prevent drag-and-drop. Start Symlink Creator from your regular Windows session when you need to drag paths into it. [Windows symbolic-link API](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createsymboliclinkw) · [Windows security policy documentation](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/create-symbolic-links)
 
 ## Development
 
 Build, test, and release instructions are available in the [development and release guide](docs/Development.md).
+
+For MSIX builds and local package testing, see the [Microsoft Store package guide](docs/Store.md).
+
+## Privacy
+
+See how SymlinkCreator handles file paths and generated scripts in the [privacy policy](docs/Privacy.md).
 
 ## License
 
 Symlink Creator is available under the [MIT License](LICENSE).
 
 ## Support Symlink Creator
+
+<details>
+<summary>Show ways to support</summary>
 
 Symlink Creator is free and open source. If it saves you time, you can support its continued maintenance.
 
@@ -188,5 +197,7 @@ You can also send crypto tokens to the following addresses:
 </table>
 
 You can also support the project by starring the repository, sharing feedback, or telling others about Symlink Creator. Thank you for using Symlink Creator and sharing your thoughts.
+
+</details>
 
 Happy Symlinking!
