@@ -4,7 +4,7 @@ These instructions are for contributors and maintainers working on the project.
 
 ## First-time setup
 
-Install PowerShell 7.4 or newer and the .NET 10 SDK on Windows. [`global.json`](../global.json) selects the supported SDK version.
+Install PowerShell 7.6 or newer and the .NET 10 SDK on Windows. [`global.json`](../global.json) selects the minimum SDK patch.
 
 ```powershell
 winget install --id Microsoft.PowerShell --exact --source winget
@@ -78,6 +78,10 @@ To build and validate the ZIPs and manifests without launching the application:
 .\scripts\Release.ps1
 ```
 
+## Build and test MSIX
+
+See the [Microsoft Store package guide](Store.md) for local builds, signed sideload testing, and the Partner Center handoff.
+
 ## Test local WinGet installation
 
 This optional maintainer workflow is an end-to-end WinGet test. It requires WinGet and Python 3 (`py` or `python` on `PATH`), packages the release into `artifacts`, serves the ZIPs on loopback, prepares a local manifest, validates both URLs, and runs `winget validate`.
@@ -123,7 +127,7 @@ Inspect the current version:
 Select-String -Path .\Directory.Build.props -Pattern '<Version>'
 ```
 
-Change only the `<Version>` value in [`Directory.Build.props`](../Directory.Build.props). That value supplies the application and assembly metadata, GitHub release tag, ZIP URLs, WinGet `PackageVersion`, and WinGet PR title.
+Change only the `<Version>` value in [`Directory.Build.props`](../Directory.Build.props). That value supplies the application and assembly metadata, GitHub release tag, ZIP URLs, WinGet version and PR title, and the first three components of the Microsoft Store package version.
 
 ## Publish a release
 

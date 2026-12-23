@@ -8,7 +8,7 @@ cd "$repository_root"
 git diff --cached --check
 
 if ! command -v pwsh >/dev/null 2>&1; then
-    echo >&2 "PowerShell 7.4 or newer is required for pre-commit checks. Install it and retry."
+    echo >&2 "PowerShell 7.6 or newer is required for pre-commit checks. Install it and retry."
     exit 1
 fi
 
