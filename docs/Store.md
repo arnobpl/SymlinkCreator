@@ -12,6 +12,8 @@ From the repository root on Windows, run:
 
 The build writes `SymlinkCreator-<version>-x64.msix`, `SymlinkCreator-<version>-arm64.msix`, and `SymlinkCreator-<version>.msixbundle` to `artifacts/msix/`. The version comes from `Directory.Build.props` with a fourth component of `0`. The build uses the pinned MakeAppx tool and normalizes package timestamps. Match the .NET SDK version and source commit when comparing hashes. CI saves the unsigned bundle as the `microsoft-store-msix` artifact.
 
+The **Install and launch ARM64 MSIX** job downloads that bundle to a Windows ARM64 runner. It signs a temporary copy of the ARM64 package, installs it with its framework dependencies, and checks that the registered app runs natively and opens its versioned main window.
+
 The MSIX bundles .NET 10 and declares dependencies on the shared `Microsoft.WindowsAppRuntime.2` and `Microsoft.VCLibs.140.00.UWPDesktop` framework packages. Rebuild the MSIX with a serviced .NET SDK to update the bundled runtime.
 
 ## Sideload and test

@@ -53,3 +53,31 @@ jobs:
           path: artifacts/msix/*.msixbundle
           if-no-files-found: error
           compression-level: 0
+
+  arm64-msix-smoke:
+    name: Install and launch ARM64 MSIX
+    needs: validate
+    runs-on: windows-11-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK from global.json
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Download the Microsoft Store bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: microsoft-store-msix
+          path: artifacts/msix
+
+      - name: Install and launch the ARM64 package
+        shell: pwsh
+        run: |
+          $bundle = Get-Item -Path '.\artifacts\msix\*.msixbundle'
+          .\scripts\Test-Arm64MSIX.ps1 -BundlePath $bundle.FullName
