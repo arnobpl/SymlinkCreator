@@ -7,6 +7,8 @@
 
 Symlink Creator is a free, open-source Windows GUI for creating multiple file and folder symbolic links (symlinks) at once. Add multiple existing source paths, choose one destination folder, and let the app create the links for you without writing [`mklink`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink) commands or batch scripts by hand.
 
+[<img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get Symlink Creator from the Microsoft Store" width="200">](https://apps.microsoft.com/detail/9N8WTRVCVRM1)
+
 ![Symlink Creator showing multiple source paths and one destination folder](docs/assets/Screenshot.png "Symlink Creator for Windows")
 
 **Batch workflow:** many sources → one destination folder → one link per source.
@@ -19,15 +21,20 @@ Symlink Creator is a free, open-source Windows GUI for creating multiple file an
 - **Reviewable commands:** optionally retain the generated `.cmd` file on the Desktop for review or troubleshooting.
 - **Reusable startup options:** preselect language, theme, path behavior, script retention, and success-dialog behavior from a Windows shortcut.
 - **Localized interface:** available in English, Bengali, German, Spanish, French, Japanese, Korean, Brazilian Portuguese, and Simplified Chinese.
-- **Modern Windows support:** install through WinGet or download x64 and native ARM64 packages for Windows 10 and Windows 11.
 - **Free and open source:** released under the [MIT License](LICENSE).
 
 ## Get Symlink Creator
 
+Symlink Creator runs on x64 and ARM64 PCs with Windows 10 or Windows 11.
+
+### Install from the Microsoft Store
+
+[Get Symlink Creator from the Microsoft Store](https://apps.microsoft.com/detail/9N8WTRVCVRM1). The free Store version requires Windows 10 build 19041 or later.
+
 ### Install via WinGet
 
 > [!TIP]
-> **Recommended:** WinGet installs the required dependencies and adds the `symlinkcreator` command alias.
+> WinGet installs the required dependencies and adds the `symlinkcreator` command alias.
 
 ```powershell
 winget install --id ArnobPaul.SymlinkCreator --exact
@@ -66,6 +73,8 @@ winget install --id $vcRuntime --exact --source winget
 ```
 
 </details>
+
+After installing the prerequisites, extract the ZIP and run `SymlinkCreator.exe` from the extracted folder.
 
 ## New to symbolic links?
 
